@@ -1,6 +1,7 @@
 using API.Data;
 using API.DTOs;
 using API.Entities;
+using API.Extensions;
 using API.Helpers;
 using API.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -39,7 +40,7 @@ public class EngineerService : IEngineerService
         _context.Engineers.Add(engineer);
         await _context.SaveChangesAsync();
 
-        var engineerDto = MapToDto(engineer);
+        var engineerDto = engineer.ToDto();
 
         return (true, engineerDto, null);
     }
@@ -54,19 +55,7 @@ public class EngineerService : IEngineerService
             .OrderByDescending(e => e.CreatedAt)
             .Skip((pagingParams.PageNumber - 1) * pagingParams.PageSize)
             .Take(pagingParams.PageSize)
-            .Select(e => new EngineerDto
-            {
-                Id = e.Id,
-                Email = e.Email,
-                FullName = e.FullName,
-                CountryCode = e.CountryCode,
-                MobileNumber = e.MobileNumber,
-                City = e.City,
-                Country = e.Country,
-                WorkPreference = e.WorkPreference,
-                PersonalIntroVideoUrl = e.PersonalIntroVideoUrl,
-                CreatedAt = e.CreatedAt
-            })
+            .Select(e => e.ToDto())
             .ToListAsync();
 
         var result = new PaginatedResult<EngineerDto>
@@ -93,7 +82,7 @@ public class EngineerService : IEngineerService
             return null;
         }
 
-        return MapToDto(engineer);
+        return engineer.ToDto();
     }
 
     public async Task<(bool Success, EngineerDto? Engineer, string? ErrorMessage)> UpdateEngineerAsync(int id, CreateEngineerDto updateDto)
@@ -123,7 +112,7 @@ public class EngineerService : IEngineerService
 
         await _context.SaveChangesAsync();
 
-        var engineerDto = MapToDto(engineer);
+        var engineerDto = engineer.ToDto();
 
         return (true, engineerDto, null);
     }
@@ -141,22 +130,5 @@ public class EngineerService : IEngineerService
         await _context.SaveChangesAsync();
 
         return true;
-    }
-
-    private static EngineerDto MapToDto(Engineer engineer)
-    {
-        return new EngineerDto
-        {
-            Id = engineer.Id,
-            Email = engineer.Email,
-            FullName = engineer.FullName,
-            CountryCode = engineer.CountryCode,
-            MobileNumber = engineer.MobileNumber,
-            City = engineer.City,
-            Country = engineer.Country,
-            WorkPreference = engineer.WorkPreference,
-            PersonalIntroVideoUrl = engineer.PersonalIntroVideoUrl,
-            CreatedAt = engineer.CreatedAt
-        };
     }
 }

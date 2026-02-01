@@ -1,0 +1,193 @@
+<div
+  class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8"
+>
+  <div class="max-w-5xl w-full bg-white rounded-xl shadow-lg p-8 lg:p-10">
+    <div class="flex justify-end mb-8">
+      <img src="/devy-logo.svg" alt="Devy Logo" class="h-10" />
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <div class="lg:col-span-2">
+        <h2 class="text-lg font-semibold text-gray-900 mb-6">How can we contact you?</h2>
+
+        <form [formGroup]="engineerForm" (ngSubmit)="onSubmit()">
+          <div class="mb-5">
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="john.doe@gmail.com"
+              class="w-full px-4 py-3 border rounded-lg text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              [class.border-red-500]="emailControl?.invalid && emailControl?.touched"
+              [class.border-gray-300]="!emailControl?.invalid || !emailControl?.touched"
+              aria-label="Email address"
+              aria-required="true"
+            />
+            @if (emailControl?.invalid && emailControl?.touched) {
+              <span class="text-xs text-red-600 mt-1 block" role="alert"
+                >Valid email is required</span
+              >
+            }
+          </div>
+
+          <div class="mb-5">
+            <input
+              type="text"
+              formControlName="fullName"
+              placeholder="Full name"
+              class="w-full px-4 py-3 border rounded-lg text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              [class.border-red-500]="fullNameControl?.invalid && fullNameControl?.touched"
+              [class.border-gray-300]="!fullNameControl?.invalid || !fullNameControl?.touched"
+              aria-label="Full name"
+              aria-required="true"
+            />
+            @if (fullNameControl?.invalid && fullNameControl?.touched) {
+              <span class="text-xs text-red-600 mt-1 block" role="alert"
+                >Full name is required</span
+              >
+            }
+          </div>
+
+          <div class="flex gap-3 mb-5">
+            <div class="w-24">
+              <input
+                type="text"
+                formControlName="countryCode"
+                placeholder="code"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                aria-label="Country code"
+                aria-required="true"
+              />
+            </div>
+            <div class="flex-1">
+              <input
+                type="tel"
+                formControlName="mobileNumber"
+                placeholder="Mobile number"
+                class="w-full px-4 py-3 border rounded-lg text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                [class.border-red-500]="
+                  mobileNumberControl?.invalid && mobileNumberControl?.touched
+                "
+                [class.border-gray-300]="
+                  !mobileNumberControl?.invalid || !mobileNumberControl?.touched
+                "
+                aria-label="Mobile number"
+                aria-required="true"
+              />
+              @if (mobileNumberControl?.invalid && mobileNumberControl?.touched) {
+                <span class="text-xs text-red-600 mt-1 block" role="alert"
+                  >Mobile number is required</span
+                >
+              }
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <h3 class="text-sm font-semibold text-gray-700 mb-2">Location</h3>
+            <input
+              type="text"
+              formControlName="city"
+              placeholder="City"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              aria-label="City"
+              aria-required="true"
+            />
+          </div>
+
+          <div class="mb-5">
+            <input
+              type="text"
+              formControlName="country"
+              placeholder="Country"
+              class="w-full px-4 py-3 border rounded-lg text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              [class.border-red-500]="countryControl?.invalid && countryControl?.touched"
+              [class.border-gray-300]="!countryControl?.invalid || !countryControl?.touched"
+              aria-label="Country"
+              aria-required="true"
+            />
+            @if (countryControl?.invalid && countryControl?.touched) {
+              <span class="text-xs text-red-600 mt-1 block" role="alert"
+                >Country is required</span
+              >
+            }
+          </div>
+
+          <div class="mb-5">
+            <h3 class="text-sm font-semibold text-gray-700 mb-2">
+              How much do you want to work?
+            </h3>
+            <select
+              formControlName="workPreference"
+              class="w-full px-4 py-3 border rounded-lg text-sm bg-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              [class.border-red-500]="
+                workPreferenceControl?.invalid && workPreferenceControl?.touched
+              "
+              [class.border-gray-300]="
+                !workPreferenceControl?.invalid || !workPreferenceControl?.touched
+              "
+              aria-label="Work preference"
+              aria-required="true"
+            >
+              <option value="">Fulltime/part time</option>
+              <option value="Fulltime">Fulltime</option>
+              <option value="Part time">Part time</option>
+            </select>
+            @if (workPreferenceControl?.invalid && workPreferenceControl?.touched) {
+              <span class="text-xs text-red-600 mt-1 block" role="alert"
+                >Work preference is required</span
+              >
+            }
+          </div>
+
+          <div class="mb-6">
+            <h3 class="text-sm font-semibold text-gray-700 mb-2">Personal Intro</h3>
+            <p class="text-sm text-gray-600 mb-3">Take a video introducing yourself:</p>
+            <button
+              type="button"
+              class="px-6 py-2.5 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors"
+              (click)="introduceYourself()"
+            >
+              Introduce yourself
+            </button>
+            @if (videoUrl()) {
+              <p class="text-xs text-green-600 mt-2">Video uploaded successfully!</p>
+            }
+          </div>
+
+          @if (errorMessage()) {
+            <div class="mb-5 p-3 bg-red-50 border border-red-200 rounded-lg" role="alert">
+              <p class="text-sm text-red-800">{{ errorMessage() }}</p>
+            </div>
+          }
+
+          <button
+            type="submit"
+            class="w-full py-3.5 bg-indigo-600 text-white text-base font-semibold rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            [disabled]="engineerForm.invalid || isSubmitting()"
+          >
+            @if (isSubmitting()) {
+              <span>Submitting...</span>
+            } @else {
+              <span>Submit</span>
+            }
+          </button>
+        </form>
+      </div>
+
+      <div class="hidden lg:flex items-center justify-center">
+        <div class="w-48 h-48 rounded-full bg-gray-100 flex items-center justify-center">
+          <svg width="120" height="120" viewBox="0 0 100 100" aria-label="Profile placeholder">
+            <circle cx="50" cy="50" r="50" fill="#E5E7EB" />
+            <circle cx="50" cy="35" r="15" fill="#9CA3AF" />
+            <path d="M 20 75 Q 50 55 80 75" fill="#9CA3AF" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-8">
+      <a href="/login" class="text-sm text-indigo-600 hover:text-indigo-700 hover:underline">
+        Already have an account? Login
+      </a>
+    </div>
+  </div>
+</div>
