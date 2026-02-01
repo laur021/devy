@@ -9,7 +9,7 @@ import { EngineerService } from '../../services/engineer.service';
   selector: 'app-engineer-form',
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './engineer-form.component.html',
-  styles: []
+  styles: [],
 })
 export class EngineerFormComponent {
   private fb = inject(FormBuilder);
@@ -24,7 +24,7 @@ export class EngineerFormComponent {
     email: ['', [Validators.required, Validators.email]],
     fullName: ['', Validators.required],
     countryCode: ['+1', Validators.required],
-    mobileNumber: ['', Validators.required],
+    mobileNumber: ['', [Validators.required, Validators.pattern(/^[0-9]+$/)]],
     city: [''],
     country: ['', Validators.required],
     workPreference: ['', Validators.required],
